@@ -1,0 +1,210 @@
+{
+  "entities": {
+    "Article": {
+      "title": "Article",
+      "description": "Information about a historical place, culinary tradition, or guide in Pabna",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier / slug of the article"
+        },
+        "title": {
+          "type": "string",
+          "description": "Bengali title of the article"
+        },
+        "titleEn": {
+          "type": "string",
+          "description": "English title of the article used for generating slugs"
+        },
+        "excerpt": {
+          "type": "string",
+          "description": "Brief summary of the article"
+        },
+        "content": {
+          "type": "string",
+          "description": "Full markdown/rich text content of the article"
+        },
+        "category": {
+          "type": "string",
+          "description": "Category of the article"
+        },
+        "image": {
+          "type": "string",
+          "description": "Image URL for the article"
+        },
+        "author": {
+          "type": "string",
+          "description": "Author or source of the article"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of publication in Bengali"
+        },
+        "readTime": {
+          "type": "string",
+          "description": "Estimated reading time"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Associated tags for searching and filtering"
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the article is featured on the home page"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Timestamp of creation"
+        },
+        "updatedAt": {
+          "type": "number",
+          "description": "Timestamp of the last update"
+        },
+        "views": {
+          "type": "number",
+          "description": "Number of times the article has been viewed"
+        }
+      },
+      "required": ["id", "title", "excerpt", "content", "category", "image", "author", "date", "readTime", "tags"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "User comments on articles",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the comment"
+        },
+        "articleId": {
+          "type": "string",
+          "description": "ID of the commented article"
+        },
+        "author": {
+          "type": "string",
+          "description": "Display name of the commenter"
+        },
+        "text": {
+          "type": "string",
+          "description": "Text content of the comment"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of comment in Bengali"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Timestamp when comment was created"
+        }
+      },
+      "required": ["id", "articleId", "author", "text", "date", "createdAt"]
+    },
+    "TickerItem": {
+      "title": "TickerItem",
+      "description": "Breaking news / important announcements shown in the running marquee",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the ticker item"
+        },
+        "text": {
+          "type": "string",
+          "description": "News text content"
+        },
+        "isImportant": {
+          "type": "boolean",
+          "description": "Whether this news item should be styled as important (bold/red)"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Timestamp when news was added"
+        }
+      },
+      "required": ["id", "text"]
+    },
+    "ViewerSubmission": {
+      "title": "ViewerSubmission",
+      "description": "Articles submitted by portal visitors, pending admin review and approval",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier of the submission"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the submission"
+        },
+        "content": {
+          "type": "string",
+          "description": "Detailed body content"
+        },
+        "author": {
+          "type": "string",
+          "description": "Name of the writer / sender"
+        },
+        "date": {
+          "type": "string",
+          "description": "Date of submission in Bengali"
+        },
+        "category": {
+          "type": "string",
+          "description": "Selected category of the story"
+        },
+        "approved": {
+          "type": "boolean",
+          "description": "Whether the admin has approved this article for public viewing"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Timestamp of creation"
+        }
+      },
+      "required": ["id", "title", "content", "author", "date", "approved", "createdAt"]
+    },
+    "Subscriber": {
+      "title": "Subscriber",
+      "description": "Newsletter subscribers' email addresses",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier / email of the subscriber"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "createdAt": {
+          "type": "number",
+          "description": "Timestamp of subscription"
+        }
+      },
+      "required": ["id", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "articles": {
+      "schema": "Article",
+      "description": "Collection of all curated Pabna articles"
+    },
+    "comments": {
+      "schema": "Comment",
+      "description": "Comments left on articles by portal visitors"
+    },
+    "ticker_items": {
+      "schema": "TickerItem",
+      "description": "Dynamic breaking news marquee content"
+    },
+    "submissions": {
+      "schema": "ViewerSubmission",
+      "description": "Public articles submitted by visitors, showing after admin authorization"
+    },
+    "subscribers": {
+      "schema": "Subscriber",
+      "description": "Email addresses subscribed to the Pabna history and news newsletter"
+    }
+  }
+}

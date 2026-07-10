@@ -1,0 +1,6 @@
+{
+  "name": "Discover Pabna",
+  "description": "Discover Pabna is a premium digital portal celebrating the history, heritage, culture, and travel spots of Pabna, Bangladesh, complete with interactive budget calculators, a historic quiz, and news tickers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

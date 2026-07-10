@@ -1,0 +1,106 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper to validate ID structure
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.size() > 0;
+    }
+
+    // Helper to validate Article structure
+    function isValidArticle(data) {
+      return data.title is string && data.title.size() <= 2000
+        && data.excerpt is string && data.excerpt.size() <= 20000
+        && data.content is string && data.content.size() <= 500000;
+    }
+
+    // Helper to validate Comment structure
+    function isValidComment(data) {
+      return data.articleId is string && data.articleId.size() <= 128
+        && data.author is string && data.author.size() <= 100
+        && data.text is string && data.text.size() <= 2000
+        && data.date is string && data.date.size() <= 50;
+    }
+
+    // Helper to validate TickerItem structure
+    function isValidTickerItem(data) {
+      return data.text is string && data.text.size() <= 500;
+    }
+
+    // Helper to validate ViewerSubmission structure
+    function isValidSubmission(data) {
+      return data.title is string && data.title.size() <= 200
+        && data.content is string && data.content.size() <= 10000
+        && data.author is string && data.author.size() <= 100
+        && data.date is string && data.date.size() <= 50
+        && data.approved is bool
+        && (!('category' in data) || (data.category is string && data.category.size() <= 100))
+        && (!('image' in data) || (data.image is string && data.image.size() <= 2000000))
+        && (!('mobile' in data) || (data.mobile is string && data.mobile.size() <= 100))
+        && (!('email' in data) || (data.email is string && data.email.size() <= 200))
+        && (!('createdAt' in data) || (data.createdAt is number));
+    }
+
+    // Helper to validate SiteSettings structure
+    function isValidSiteSettings(data) {
+      return data.facebookPageUrl is string && data.facebookPageUrl.size() <= 500
+        && data.facebookGroupUrl is string && data.facebookGroupUrl.size() <= 500
+        && (!('instagramUrl' in data) || (data.instagramUrl is string && data.instagramUrl.size() <= 500))
+        && (!('youtubeUrl' in data) || (data.youtubeUrl is string && data.youtubeUrl.size() <= 500))
+        && (!('contactEmail' in data) || (data.contactEmail is string && data.contactEmail.size() <= 200))
+        && (!('headerSliderImages' in data) || (data.headerSliderImages is list && data.headerSliderImages.size() <= 30));
+    }
+
+    // Helper to validate Subscriber structure
+    function isValidSubscriber(data) {
+      return data.email is string && data.email.size() <= 254 && data.email.size() > 0;
+    }
+
+    // Default deny rule
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Articles Rules
+    match /articles/{articleId} {
+      allow read: if true;
+      allow create, update: if isValidId(articleId) && isValidArticle(request.resource.data);
+      allow delete: if isValidId(articleId);
+    }
+
+    // Comments Rules
+    match /comments/{commentId} {
+      allow read: if true;
+      allow create, update: if isValidId(commentId) && isValidComment(request.resource.data);
+      allow delete: if isValidId(commentId);
+    }
+
+    // TickerItems Rules
+    match /ticker_items/{itemId} {
+      allow read: if true;
+      allow create, update: if isValidId(itemId) && isValidTickerItem(request.resource.data);
+      allow delete: if isValidId(itemId);
+    }
+
+    // Submissions Rules
+    match /submissions/{submissionId} {
+      allow read: if true;
+      allow create, update: if isValidId(submissionId) && isValidSubmission(request.resource.data);
+      allow delete: if isValidId(submissionId);
+    }
+
+    // SiteSettings Rules
+    match /site_settings/{settingsId} {
+      allow read: if true;
+      allow create, update: if isValidId(settingsId) && isValidSiteSettings(request.resource.data);
+      allow delete: if isValidId(settingsId);
+    }
+
+    // Subscribers Rules
+    match /subscribers/{subscriberId} {
+      allow read: if true;
+      allow create, update: if isValidId(subscriberId) && isValidSubscriber(request.resource.data);
+      allow delete: if isValidId(subscriberId);
+    }
+  }
+}
